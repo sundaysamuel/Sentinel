@@ -1,0 +1,15 @@
+# SOC_HOST can be a public DNS name (Caddy obtains a Let's Encrypt certificate automatically) or,
+# for a closed network, "localhost" / an internal name (Caddy issues from its own internal CA;
+# install that root certificate on the analysts' machines).
+{$SOC_HOST} {
+	encode gzip
+	request_body { max_size 1MB }
+	reverse_proxy app:8090 {
+		header_up X-Forwarded-For {remote_host}
+		header_up -X-Real-IP
+	}
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - SOC overview</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="overview">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Operations</p>
+        <h2>SOC overview</h2>
+        <p class="hero-copy">One page of numbers: alerts, cases, vulnerabilities, indicators, response workflows and detection coverage.</p>
+      </section>
+      <section class="metrics" id="ov-metrics"></section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Summary</p><h3>Counted from stored data</h3></div></div>
+          <div id="ov-out" class="table-wrap"><div class="empty-state">Loading...</div></div><div class="alert-top"><button id="ov-preview" class="btn btn-primary" type="button">Preview report</button> <a class="btn btn-secondary" href="/api/soc/overview/report">Download as HTML</a></div><ul id="ov-notes" class="meta"></ul>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/overview.js"></script>
+</body>
+</html>

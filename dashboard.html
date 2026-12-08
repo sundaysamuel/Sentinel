@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="hero">
+        <div>
+          <p class="kicker" id="dash-greeting">Dashboard</p>
+          <h2>What is happening on your platform</h2>
+          <p class="hero-copy" id="dash-updated">Loading...</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/scanner.html">Analyse an address</a>
+          <button id="refresh-state" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+      </section>
+
+      <div id="dash-state" class="inline-status empty" role="status" hidden></div>
+
+      <section class="metrics" id="metrics" aria-label="Key figures"></section>
+
+      <section class="dash-grid">
+        <article class="panel dash-activity">
+          <div class="section-head"><div><h3>Recent activity</h3><p class="meta">Latest actions carried out on this platform, newest first.</p></div>
+            <a class="btn btn-secondary small-btn" id="audit-link" href="/audit.html" hidden>Full audit log</a></div>
+          <ol id="activity" class="activity"></ol>
+        </article>
+
+        <div class="dash-side">
+          <article class="panel">
+            <div class="section-head"><div><h3>Needs attention</h3><p class="meta">High and critical results.</p></div></div>
+            <div id="high-list" class="history"></div>
+          </article>
+          <article class="panel">
+            <div class="section-head"><div><h3>Live checks</h3><p class="meta">Latest probe per address.</p></div></div>
+            <div id="live-list" class="history"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dash-grid dash-grid-even">
+        <article class="panel">
+          <div class="section-head"><div><h3>Last 7 days</h3><p class="meta">Analyses per day, Nigerian time.</p></div></div>
+          <div id="trend" class="week"></div>
+          <div class="week-legend"><span><i class="k-rep"></i>Reputation</span><span><i class="k-exp"></i>Internet exposure</span><span><i class="k-act"></i>Live probe</span></div>
+        </article>
+        <article class="panel">
+          <div class="section-head"><div><h3>Results by severity</h3><p class="meta">"Unknown" means a source could not be checked. It is not a clean result.</p></div></div>
+          <div id="severity-bars" class="bars"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><h3>Data sources</h3><p class="meta">From real calls this server has made. A source shows "not used yet" until it is called.</p></div></div>
+          <div id="provider-status" class="source-grid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Live Monitoring</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="monitoring">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Module 03</p>
+        <h2>Live Threat Monitoring</h2>
+        <p class="hero-copy">Re-reads the public threat feeds every minute and flags indicators the first time they appear in this session. This monitors public threat intelligence, not traffic on your own network.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="live-bar">
+            <div class="live-dot" id="live-dot"></div>
+            <strong id="live-label" class="live-label">Connecting...</strong>
+            <div id="source-badges" class="badge-row"></div>
+            <button id="mon-refresh" class="btn btn-secondary push-right" type="button">Check now</button>
+          </div>
+          <div id="feed-error" class="inline-status error" hidden role="alert"></div>
+          <div class="stat-row">
+            <div class="stat-box"><strong id="n-total">-</strong><span>Indicators watched</span></div>
+            <div class="stat-box"><strong id="n-critical" class="c-critical">-</strong><span>Critical</span></div>
+            <div class="stat-box"><strong id="n-new" class="c-ok">0</strong><span>New this session</span></div>
+            <div class="stat-box"><strong id="n-countries">-</strong><span>Countries</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="monitor-grid">
+            <div>
+              <div class="section-head compact-head"><div><p class="kicker">Event stream</p><h3>Indicator events</h3></div></div>
+              <div class="event-stream" id="event-stream"><div class="empty-state">Waiting for the first feed check...</div></div>
+            </div>
+            <div>
+              <div class="section-head compact-head"><div><p class="kicker">Origin</p><h3>Top countries</h3></div></div>
+              <div id="geo-list" class="bars"></div>
+              <div class="section-head compact-head spaced"><div><p class="kicker">Coverage</p><h3>By source</h3></div></div>
+              <div id="source-list" class="bars"></div>
+              <p class="meta">The server re-reads the feeds every 10 minutes (the AbuseIPDB blacklist every 6 hours, to respect the free quota). New entries appear here as they show up.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/feeds.js"></script>
+  <script src="/js/monitoring.js"></script>
+</body>
+</html>

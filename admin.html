@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Users and access</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="admin">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Administration</p>
+        <h2>Users and access</h2>
+        <p class="hero-copy">Accounts, roles and the address ranges that active checks may touch. Every change here is written to the audit log.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Accounts</p><h3>Users</h3></div></div>
+          <div id="user-status" class="inline-status error" hidden role="alert"></div>
+          <div id="user-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div id="new-user-card" class="card inset" hidden>
+            <h4>Add a user</h4>
+            <form id="new-user-form" class="form" novalidate>
+              <label for="nu-name">Username</label><input id="nu-name" type="text" autocomplete="off" />
+              <label for="nu-role">Role</label><select id="nu-role"></select>
+              <button type="submit" class="btn btn-primary">Create account</button>
+            </form>
+            <div id="secret-box" class="inline-status success" role="status" hidden></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="scope-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Active checks</p><h3>Approved scan scopes</h3></div></div>
+          <p id="scope-note" class="meta"></p>
+          <div id="scope-edit" hidden>
+            <label for="scope-text">One range per line: <code>CIDR, label</code> (for example <code>192.0.2.0/24, Head office LAN</code>). IPv4 /16 or longer, IPv6 /48 or longer.</label>
+            <textarea id="scope-text" rows="5" spellcheck="false"></textarea>
+            <button id="scope-save" class="btn btn-secondary" type="button">Save approved scopes</button>
+          </div>
+          <pre id="scope-list" class="code-block"></pre>
+          <div id="scope-status" class="inline-status empty" role="status"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Reference</p><h3>Roles and what they can do</h3></div></div>
+          <div id="role-table" class="table-wrap"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

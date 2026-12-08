@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Exposure Analysis</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="scanner">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="console">
+        <div class="console-head">
+          <p class="kicker">Exposure analysis</p>
+          <h2>Check any address, end to end</h2>
+          <p class="hero-copy">One address in, one report out: its reputation on public threat lists, what the internet already knows about it, and a live probe that really connects to its ports and tells you whether the host is up.</p>
+        </div>
+        <form id="an-form" class="console-form" novalidate>
+          <div class="console-row">
+            <label class="sr-only" for="an-target">IP address</label>
+            <input id="an-target" type="text" autocomplete="off" spellcheck="false" placeholder="Enter an IPv4 or IPv6 address, for example 8.8.8.8 or 192.168.1.10" />
+            <button id="an-go" type="submit" class="btn btn-primary btn-big">Analyse address</button>
+          </div>
+          <div class="opt-grid">
+            <label class="opt"><input id="opt-rep" type="checkbox" checked /><span><b>Reputation</b>AbuseIPDB, Feodo Tracker and Emerging Threats. Public addresses only.</span></label>
+            <label class="opt"><input id="opt-pas" type="checkbox" checked /><span><b>Internet exposure</b>What Shodan InternetDB already knows: ports, services, CVEs. No packets sent.</span></label>
+            <label class="opt opt-live"><input id="opt-live" type="checkbox" checked /><span><b>Live probe <i class="pill tiny">sends packets</i></b>Connects to the address from this computer, finds open TCP ports and checks the host is up.</span></label>
+          </div>
+          <div id="an-error" class="inline-status error" role="alert" hidden></div>
+          <div id="live-opts" class="live-opts">
+            <label for="an-profile">Ports to probe</label>
+            <select id="an-profile">
+              <option value="quick" selected>Quick: 20 common ports</option>
+              <option value="standard">Standard: about 60 ports</option>
+              <option value="deep">Deep: about 150 ports</option>
+            </select>
+            <label class="check-row"><input id="an-auth" type="checkbox" /> I own this system or have written permission to test it (required for public addresses)</label>
+            <label for="an-reason">Reason</label>
+            <input id="an-reason" type="text" maxlength="300" placeholder="Why this check is authorized (required when approved scopes are configured)" />
+            <p class="meta">A plain TCP connect check: no exploitation, no passwords, no UDP. Your own computer and network (127.x, 10.x, 172.16-31.x, 192.168.x) are allowed directly. Every live probe is written to the audit log.</p>
+          </div>
+        </form>
+      </section>
+
+      <section id="report" class="report" hidden aria-live="polite">
+        <div id="steps" class="steps"></div>
+        <div id="verdict"></div>
+        <article class="panel report-part" id="part-live" hidden><div class="section-head"><div><h3>Live probe</h3><p class="meta">Observed just now from this computer.</p></div></div><div id="an-live"></div></article>
+        <article class="panel report-part" id="part-rep" hidden><div class="section-head"><div><h3>Reputation</h3><p class="meta">Third-party data about this address.</p></div></div><div id="an-reputation"></div></article>
+        <article class="panel report-part" id="part-pas" hidden><div class="section-head"><div><h3>Internet exposure</h3><p class="meta">Passive: collected earlier by Shodan, not by this tool.</p></div></div><div id="an-passive"></div></article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><h3>Recent analyses</h3><p class="meta">Select an address to run it again.</p></div></div>
+          <div id="scan-history" class="history"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><h3>Look up a CVE</h3></div></div>
+          <form id="cve-form" class="form inline-form" novalidate>
+            <label for="cve-id" class="sr-only">CVE id</label>
+            <input id="cve-id" type="text" autocomplete="off" spellcheck="false" placeholder="CVE-2021-44228" />
+            <button type="submit" class="btn btn-secondary">Look up</button>
+          </form>
+          <div id="cve-output" class="output empty" aria-live="polite">Type a CVE id to see its popular name, severity scores, whether it is known to be exploited, and reference links.</div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/scanner.js"></script>
+</body>
+</html>

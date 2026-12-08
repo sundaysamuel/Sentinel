@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Indicators</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="intel">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Threat intelligence</p>
+        <h2>Indicators and feeds</h2>
+        <p class="hero-copy">Known-bad addresses, domains, URLs and file hashes. Every event the SIEM receives is checked against active indicators, and new indicators are checked against recent events. A feed that fails to load is shown as failed and never as clean. Indicators age out on their own unless a feed lists them again.</p>
+      </section>
+
+      <section class="metrics">
+        <article class="metric panel"><span class="small-label">Active indicators</span><strong id="m-active">-</strong><p id="m-cap">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Added, last 24 hours</span><strong id="m-new">-</strong><p id="m-soon">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Event matches</span><strong id="m-sight">-</strong><p id="m-minconf">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Feeds enabled</span><strong id="m-feeds">-</strong><p id="m-feeds-note">&nbsp;</p></article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Collection</p><h3>Feeds</h3></div></div>
+          <p class="meta">Built-in feeds start switched off because enabling one makes this server contact that provider. Check each provider's licence in docs/THREAT-INTEL.md first.</p>
+          <div id="feed-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="feed-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div id="feed-add" hidden>
+            <h4>Add a custom feed</h4>
+            <div class="alert-top">
+              <input id="fd-name" type="text" placeholder="Feed name" aria-label="Feed name" maxlength="60" />
+              <select id="fd-kind" aria-label="Feed kind"><option value="text">Plain list</option><option value="csv">CSV</option><option value="stix">STIX 2.1 bundle</option><option value="misp">MISP server</option></select>
+              <input id="fd-url" type="text" placeholder="https://..." aria-label="Feed URL" />
+              <input id="fd-conf" type="number" min="0" max="100" value="60" aria-label="Confidence" title="Confidence 0-100" />
+              <input id="fd-ttl" type="number" min="1" max="3650" value="14" aria-label="Days until expiry" title="Days an indicator stays active after a feed last lists it" />
+              <label class="inline-check"><input id="fd-private" type="checkbox" /> Internal MISP (allow private address)</label>
+              <button id="fd-add" class="btn btn-secondary" type="button">Add feed</button>
+            </div>
+            <p class="meta">Only https from public addresses is accepted, with no redirects. A MISP server needs <code>CYBERSUITE_MISP_KEY</code> set on the server.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Check</p><h3>Look up a value</h3></div></div>
+          <div class="alert-top">
+            <input id="lk-value" type="text" placeholder="IP, domain, URL, hash or e-mail" aria-label="Value to look up" />
+            <button id="lk-go" class="btn btn-secondary" type="button">Look up</button>
+          </div>
+          <div id="lk-out" class="meta"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Store</p><h3>Indicators</h3></div></div>
+          <div class="alert-top">
+            <input id="f-q" type="text" placeholder="Search value or description" aria-label="Search" />
+            <select id="f-type" aria-label="Type"><option value="">Any type</option><option>ipv4</option><option>ipv6</option><option>domain</option><option>url</option><option>sha256</option><option>sha1</option><option>md5</option><option>email</option></select>
+            <select id="f-status" aria-label="Status"><option value="">Any status</option><option>active</option><option>expired</option><option>revoked</option><option>allowlisted</option></select>
+            <button id="f-apply" class="btn btn-secondary" type="button">Filter</button>
+            <span class="spacer"></span>
+            <a class="btn btn-secondary" href="/api/ioc/export?format=stix">Export STIX 2.1</a>
+            <a class="btn btn-secondary" href="/api/ioc/export?format=csv">Export CSV</a>
+          </div>
+          <div id="ioc-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="ioc-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div id="ioc-note" class="meta"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="write-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Analyst input</p><h3>Add or import indicators</h3></div></div>
+          <p class="meta">Paste one indicator per line, a CSV with an <code>indicator</code> column, or a STIX 2.1 bundle. Defanged text such as <code>hxxp://evil[.]example</code> is accepted. Private addresses are allowed here (for example an internal host known to be compromised) but are never taken from feeds.</p>
+          <textarea id="im-text" rows="6" aria-label="Indicators to import" placeholder="203.0.113.5&#10;bad.example.net&#10;hxxp://evil[.]example/payload.exe"></textarea>
+          <div class="alert-top">
+            <input id="im-conf" type="number" min="0" max="100" value="60" aria-label="Confidence" title="Confidence 0-100" />
+            <select id="im-sev" aria-label="Severity"><option>medium</option><option>high</option><option>critical</option><option>low</option></select>
+            <select id="im-tlp" aria-label="TLP"><option value="amber">TLP:AMBER</option><option value="green">TLP:GREEN</option><option value="red">TLP:RED</option><option value="clear">TLP:CLEAR</option></select>
+            <input id="im-ttl" type="number" min="1" max="3650" placeholder="Days until expiry (blank: never)" aria-label="Days until expiry" />
+            <input id="im-tags" type="text" placeholder="Tags, comma separated" aria-label="Tags" />
+            <button id="im-go" class="btn btn-primary" type="button">Import</button>
+          </div>
+          <div id="im-msg" class="inline-status empty" role="status" hidden></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/intel.js"></script>
+</body>
+</html>

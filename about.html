@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - About</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="about">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Project profile</p>
+        <h2>About Cyber Suite</h2>
+        <p class="hero-copy">A local threat-intelligence and exposure-analysis workbench for public IP addresses, written in PowerShell with a plain HTML/JavaScript interface. It runs on your own computer and listens on localhost only.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="split">
+            <div class="card inset">
+              <h4>What it does</h4>
+              <ul class="feature-list">
+                <li>Reputation analysis: AbuseIPDB reports, Feodo Tracker botnet C2 list, Emerging Threats compromised hosts</li>
+                <li>Passive exposure analysis: ports, inferred services and CVEs from Shodan InternetDB and CVEDB (EPSS, CISA KEV)</li>
+                <li>Live feed map and monitoring of public threat-intelligence feeds</li>
+                <li>Explainable scoring: each point is traced to a named source and reason</li>
+                <li>Reports as JSON, TXT, HTML and PDF</li>
+              </ul>
+            </div>
+            <div class="card inset">
+              <h4>What it deliberately does not do</h4>
+              <ul class="feature-list">
+                <li>It does not scan targets. No packets are sent to the address being analysed.</li>
+                <li>It does not monitor your own network traffic.</li>
+                <li>It never shows a failed lookup as "clean": failures are shown as unknown.</li>
+                <li>It is not a verdict engine. Scores are internal estimates from third-party data.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Design</p><h3>How it is built</h3></div></div>
+          <div class="split">
+            <div class="card inset">
+              <h4>Layers</h4>
+              <ul class="feature-list">
+                <li>Interface: static HTML and JavaScript, no framework, no CDN</li>
+                <li>HTTP layer: non-blocking loopback server with size and time limits</li>
+                <li>Security layer: server-side sessions, CSRF tokens, security headers</li>
+                <li>Provider layer: one network function, explicit status for every source</li>
+                <li>Scoring layer: pure functions with unit tests</li>
+                <li>Storage: JSON with atomic writes, backups and recovery</li>
+              </ul>
+            </div>
+            <div class="card inset">
+              <h4>Data sources and terms</h4>
+              <ul class="feature-list">
+                <li>AbuseIPDB: needs your own API key; free plan has a daily quota</li>
+                <li>ip-api.com free tier: non-commercial use only</li>
+                <li>Shodan InternetDB and CVEDB: free for non-commercial use</li>
+                <li>Feodo Tracker (abuse.ch) and Emerging Threats: public blocklists</li>
+              </ul>
+              <p class="meta">Check each provider's terms before any commercial use.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/about.js"></script>
+</body>
+</html>

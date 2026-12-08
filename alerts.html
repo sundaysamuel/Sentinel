@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Alerts</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="alerts">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Notifications</p>
+        <h2>Alerts</h2>
+        <p class="hero-copy">New threats and vulnerabilities, collected for you every 30 minutes while the server runs.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="alert-top">
+            <div class="seg" role="group" aria-label="Where">
+              <button type="button" data-scope="all" class="active" aria-pressed="true">All <span id="n-all" class="count"></span></button>
+              <button type="button" data-scope="nigeria" aria-pressed="false">Nigeria <span id="n-nigeria" class="count"></span></button>
+              <button type="button" data-scope="global" aria-pressed="false">Worldwide <span id="n-global" class="count"></span></button>
+            </div>
+            <label class="check-row"><input id="f-unread" type="checkbox" /> Unread only <span id="n-unread" class="count"></span></label>
+            <span class="spacer"></span>
+            <select id="f-kind" aria-label="Type"><option value="all">All types</option></select>
+            <select id="f-sector" aria-label="Sector"><option value="all">All sectors</option></select>
+            <button id="mark-all" class="btn btn-secondary" type="button">Mark all as read</button>
+            <details class="menu">
+              <summary class="btn btn-secondary" aria-label="More actions">More</summary>
+              <div class="menu-body">
+                <button id="check-now" class="menu-item" type="button">Check for new items now</button>
+                <button id="enable-notify" class="menu-item" type="button">Turn on desktop notifications</button>
+                <a id="brief-link" class="menu-item" href="/api/watch/brief" target="_blank" rel="noopener">Open printable brief</a>
+              </div>
+            </details>
+          </div>
+
+          <div id="watch-error" class="inline-status error" hidden role="alert"></div>
+          <div id="alert-list" class="alert-list"><div class="empty-state">Loading...</div></div>
+
+          <details class="how">
+            <summary>Sources and how to read these alerts</summary>
+            <div id="source-badges" class="badge-row"></div>
+            <p class="honest-note">Sector and state labels are guesses from names and wording. Ransomware entries are claims made by criminals, not confirmed breaches. No public feed lists every attack on Nigerian organisations, so an empty list does not mean nothing happened.</p>
+            <p id="live-label" class="meta"></p>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/watch.js"></script>
+  <script src="/js/alerts.js"></script>
+</body>
+</html>

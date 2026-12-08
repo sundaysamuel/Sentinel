@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Hunting and ATT&CK</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="hunt">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Detection</p>
+        <h2>Hunting and ATT&CK coverage</h2>
+        <p class="hero-copy">See which techniques your rules cover, search the events you hold, and keep the hunts that worked.</p>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><h3>ATT&amp;CK coverage</h3><p id="t-sum" class="meta">Loading...</p></div>
+            <div class="seg" id="t-filter" role="group" aria-label="Show"><button type="button" data-f="all" class="active">All</button><button type="button" data-f="covered">Covered</button><button type="button" data-f="partial">Partial</button><button type="button" data-f="disabled">Rule off</button><button type="button" data-f="gap">Gaps</button></div></div>
+          <div id="t-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="t-bars" class="cov-summary"></div>
+          <div id="t-grid" class="matrix" aria-label="ATT&amp;CK matrix"></div>
+          <div id="t-detail" class="cov-detail" hidden></div>
+          <p class="meta">This is a curated subset of ATT&amp;CK, not the full matrix. Covered means an enabled rule exists, not that every variant is detected. Gaps are expected; they show where to look next. Select any technique for details.</p>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Hunt</p><h3>Search events</h3></div></div>
+          <div id="h-msg" class="inline-status empty" role="status" hidden></div>
+          <div class="alert-top">
+            <input id="h-q" type="text" placeholder="Free text" aria-label="Text" maxlength="200" />
+            <input id="h-ip" type="text" placeholder="Source IP" aria-label="Source IP" />
+            <input id="h-user" type="text" placeholder="User" aria-label="User" />
+            <input id="h-host" type="text" placeholder="Host" aria-label="Host" />
+            <input id="h-hours" type="number" min="1" max="8760" placeholder="Hours back" aria-label="Hours back" />
+            <label class="inline-check"><input id="h-arch" type="checkbox" /> Include archive</label>
+            <button id="h-go" class="btn btn-primary" type="button">Search</button>
+          </div>
+          <div id="h-out" class="table-wrap"></div>
+          <div id="h-save" hidden class="alert-top"><input id="hs-name" type="text" placeholder="Name this hunt" aria-label="Hunt name" maxlength="80" /><input id="hs-tech" type="text" placeholder="ATT&amp;CK id (optional)" aria-label="Technique" maxlength="12" /><button id="hs-go" class="btn btn-primary" type="button">Save hunt</button><input id="hc-case" type="text" placeholder="CASE-0001" aria-label="Case id" maxlength="20" /><button id="hc-go" class="btn btn-secondary" type="button">Add result summary to case</button></div>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Saved</p><h3>Saved hunts</h3></div></div>
+          <div id="s-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+      <section class="section-grid" id="sigma-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Sigma</p><h3>Import Sigma rules</h3></div></div>
+          <div id="g-msg" class="inline-status empty" role="status" hidden></div>
+          <p class="meta">Supports a documented subset (one selection or selections joined by "and", contains/startswith/endswith/re/all). Anything else is reported as unsupported, never guessed. Imported rules appear as custom rules and need a technique tag.</p>
+          <textarea id="g-text" rows="8" aria-label="Sigma rule YAML" maxlength="60000" placeholder="title: ..."></textarea>
+          <div class="alert-top"><button id="g-go" class="btn btn-primary" type="button">Import</button></div><div id="g-out" class="meta"></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/hunt.js"></script>
+</body>
+</html>

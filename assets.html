@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Assets and vulnerabilities</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="assets">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Vulnerability management</p>
+        <h2>Assets and vulnerabilities</h2>
+        <p class="hero-copy">What you own, what is wrong with it, and what to fix first. Deadlines follow priority: P1 7 days, P2 30, P3 60, P4 90.</p>
+      </section>
+      <section class="metrics">
+        <article class="metric panel"><span class="small-label">Open P1</span><strong id="m-p1">-</strong><p id="m-p1-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Open P2</span><strong id="m-p2">-</strong><p id="m-p2-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Overdue</span><strong id="m-over">-</strong><p id="m-over-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Known exploited (KEV)</span><strong id="m-kev">-</strong><p id="m-kev-n">&nbsp;</p></article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Findings</p><h3>Vulnerability findings</h3></div></div>
+          <div id="f-msg" class="inline-status empty" role="status" hidden></div>
+          <div class="alert-top">
+            <input id="f-q" type="text" placeholder="Search CVE, title or asset" aria-label="Search" maxlength="100" />
+            <select id="f-status" aria-label="Status"><option value="">Open and in progress</option><option value="all">Every status</option><option value="open">open</option><option value="in_progress">in_progress</option><option value="fixed">fixed</option><option value="mitigated">mitigated</option><option value="accepted_risk">accepted_risk</option><option value="false_positive">false_positive</option></select>
+            <select id="f-prio" aria-label="Priority"><option value="">Any priority</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+            <button id="f-apply" class="btn btn-secondary" type="button">Apply</button>
+            <a id="f-export" class="btn btn-secondary" href="/api/vulns/export">Export CSV</a>
+          </div>
+          <div id="f-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <p class="meta">Priority comes from CVSS, known-exploited status, asset criticality and exposure; see docs/VULNERABILITY-MANAGEMENT.md. This page never scans anything: findings come from files you import or that you type in.</p>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Assets</p><h3>Asset inventory</h3></div></div>
+          <div id="a-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="a-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div id="a-add" hidden>
+            <h4>Add an asset</h4>
+            <div class="alert-top">
+              <input id="a-name" type="text" placeholder="Name (host name)" aria-label="Asset name" maxlength="80" />
+              <input id="a-ips" type="text" placeholder="IP addresses, comma separated" aria-label="IP addresses" />
+              <select id="a-crit" aria-label="Criticality"><option value="medium">medium</option><option value="low">low</option><option value="high">high</option><option value="critical">critical</option></select>
+              <input id="a-owner" type="text" placeholder="Owner" aria-label="Owner" maxlength="80" />
+              <label class="inline-check"><input id="a-ext" type="checkbox" /> Internet-facing</label>
+              <button id="a-save" class="btn btn-primary" type="button">Add asset</button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="section-grid" id="import-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Import</p><h3>Import scan results</h3></div></div>
+          <div id="i-msg" class="inline-status empty" role="status" hidden></div>
+          <p class="meta">Paste a CSV export (Greenbone, Nessus or any file with host and CVE columns) or Nmap XML. Imports are inferred data until someone confirms a finding.</p>
+          <textarea id="i-text" rows="6" aria-label="Scan results" placeholder="host,cve,title,cvss,port" maxlength="60000"></textarea>
+          <div class="alert-top"><button id="i-csv" class="btn btn-primary" type="button">Import CSV</button><button id="i-nmap" class="btn btn-secondary" type="button">Import Nmap XML</button></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/assets.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+config.json
+data/
+reports/
+*.tmp
+*.bak
+tests/.tmp/
+secrets/
+.env

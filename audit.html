@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Audit log</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="audit">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Accountability</p>
+        <h2>Audit log</h2>
+        <p class="hero-copy">Who did what, from where, and with what result. Records are chained with hashes, so a changed or removed record is detected. This is tamper-evident, not tamper-proof: copy exports somewhere write-once for stronger protection.</p>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="alert-top">
+            <input id="f-user" type="text" placeholder="User" aria-label="User" />
+            <input id="f-action" type="text" placeholder="Action starts with (e.g. auth., scan.)" aria-label="Action prefix" />
+            <select id="f-result" aria-label="Result"><option value="">Any result</option><option>success</option><option>failure</option><option>denied</option><option>locked</option></select>
+            <select id="f-sev" aria-label="Severity"><option value="">Any severity</option><option>info</option><option>notice</option><option>warning</option><option>high</option><option>critical</option></select>
+            <button id="f-apply" class="btn btn-secondary" type="button">Filter</button>
+            <span class="spacer"></span>
+            <button id="verify" class="btn btn-secondary" type="button">Verify integrity</button>
+            <a id="export-csv" class="btn btn-secondary" href="/api/audit/export?format=csv">Export CSV</a>
+            <a id="export-json" class="btn btn-secondary" href="/api/audit/export?format=json">Export JSON</a>
+          </div>
+          <div id="verify-status" class="inline-status empty" role="status" hidden></div>
+          <div id="audit-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div class="action-row"><button id="newer" class="btn btn-secondary" type="button">Newer</button><button id="older" class="btn btn-secondary" type="button">Older</button><span id="page-note" class="meta"></span></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/audit.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Threat Intelligence</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+</head>
+<body data-page="threat-intel">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Nigeria</p>
+        <h2>Threat Intelligence</h2>
+        <p class="hero-copy">Malicious addresses and reported incidents across Nigeria's 36 states and the FCT, plus newly exploited vulnerabilities worldwide. What public sources report, not something this tool verified.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="live-bar">
+            <div class="live-dot" id="live-dot"></div>
+            <strong id="live-label" class="live-label">Loading feeds...</strong>
+            <details class="how-inline"><summary>Sources</summary><div id="source-badges" class="badge-row"></div><div id="watch-sources" class="badge-row"></div></details>
+            <button id="intel-refresh" class="btn btn-secondary push-right" type="button">Refresh feeds</button>
+          </div>
+          <div id="feed-error" class="inline-status error" hidden role="alert"></div>
+          <div class="stat-row">
+            <div class="stat-box"><strong id="s-addr">-</strong><span>Malicious addresses</span></div>
+            <div class="stat-box"><strong id="s-inc">-</strong><span>Advisories</span></div>
+            <div class="stat-box"><strong id="s-states">-</strong><span>States with activity</span></div>
+            <div class="stat-box"><strong id="s-kev">-</strong><span>Newly exploited CVEs</span></div>
+          </div>
+          <div class="map-split">
+            <div>
+              <div class="map-frame">
+                <div id="threat-map" class="threat-map">Loading map...</div>
+                <div id="map-overlay" class="map-overlay" aria-live="polite"></div>
+              </div>
+              <div id="map-legend" class="map-legend" aria-hidden="true"></div>
+              <div class="map-footer">
+                <span id="map-note" class="meta"></span>
+                <label class="meta map-toggle"><input type="checkbox" id="map-tiles" /> Street tiles (optional, loads openstreetmap.org)</label>
+              </div>
+            </div>
+            <div>
+              <div class="section-head compact-head"><div><p class="kicker">Most active</p><h3>States</h3></div></div>
+              <div id="state-list" class="bar-list"><div class="empty-state">Loading...</div></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="tabs-row">
+            <div class="seg" role="tablist" aria-label="Details">
+              <button type="button" role="tab" data-tab="incidents" class="active" aria-selected="true">Advisories</button>
+              <button type="button" role="tab" data-tab="addresses" aria-selected="false">Malicious addresses</button>
+              <button type="button" role="tab" data-tab="vulns" aria-selected="false">Exploited vulnerabilities</button>
+            </div>
+            <span id="state-chip" class="chip" hidden></span>
+            <a class="btn btn-secondary small-btn push-right" href="/alerts.html">All alerts</a>
+          </div>
+
+          <div id="tab-incidents" class="tab-panel">
+            <div class="adv-bar">
+              <input id="adv-q" type="search" placeholder="Search advisories (title, CVE, vendor, state)" aria-label="Search advisories" maxlength="80" />
+              <select id="adv-kind" aria-label="Type"><option value="all">All types</option><option value="news">News and advisories</option><option value="kev">Exploited vulnerabilities</option><option value="victim">Ransomware claims</option></select>
+              <select id="adv-sev" aria-label="Severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option></select>
+              <select id="adv-scope" aria-label="Where"><option value="all">Nigeria and worldwide</option><option value="nigeria">Nigeria only</option><option value="global">Worldwide only</option></select>
+              <select id="filter-sector" aria-label="Sector"><option value="all">All sectors</option></select>
+            </div>
+            <p id="adv-count" class="meta"></p>
+            <div id="watch-error" class="inline-status error" hidden role="alert"></div>
+            <div id="watch-list" class="adv-grid"><div class="empty-state">Loading...</div></div>
+            <div class="adv-foot"><button id="adv-more" type="button" class="btn btn-secondary" hidden>Show more advisories</button></div>
+            <p class="honest-note">Sector and state are guesses from names and wording. Ransomware entries are criminals' claims, not confirmed breaches. Incidents that name no state are listed here but not shaded on the map.</p>
+          </div>
+
+          <div id="tab-addresses" class="tab-panel" hidden>
+            <div class="toolbar">
+              <select id="filter-sev" aria-label="Severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option></select>
+              <select id="filter-src" aria-label="Source"><option value="all">All sources</option><option>Feodo Tracker</option><option>Emerging Threats</option><option>AbuseIPDB</option></select>
+            </div>
+            <div class="intel-grid" id="intel-cards"><div class="empty-state">Loading live threat data...</div></div>
+          </div>
+
+          <div id="tab-vulns" class="tab-panel" hidden>
+            <div id="kev-list" class="alert-list"><div class="empty-state">Loading...</div></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/feeds.js"></script>
+  <script src="/js/watch.js"></script>
+  <script src="/js/threat-intel.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Reports</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="reports">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Module 04</p>
+        <h2>Reports</h2>
+        <p class="hero-copy">Build a report for an address from its latest stored reputation and exposure results, or a report about a single CVE (scores, known-exploited status, references and which of your analysed hosts it was linked to). Reports are created on the server and saved in the <code>reports</code> folder; PDF is built in your browser from the same data.</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="split">
+            <div class="card inset">
+              <h4>Create a report</h4>
+              <form id="report-form" class="form" novalidate>
+                <label for="report-ip">IP address</label>
+                <input id="report-ip" type="text" autocomplete="off" spellcheck="false" list="report-ip-options" placeholder="An address you have analyzed" />
+                <datalist id="report-ip-options"></datalist>
+                <button type="submit" class="btn btn-primary">Generate report</button>
+              </form>
+              <form id="cve-report-form" class="form" novalidate>
+                <label for="report-cve">Or a CVE report</label>
+                <input id="report-cve" type="text" autocomplete="off" spellcheck="false" list="report-cve-options" placeholder="CVE-2021-44228" />
+                <datalist id="report-cve-options"></datalist>
+                <button type="submit" class="btn btn-secondary">Generate CVE report</button>
+              </form>
+              <div class="action-row">
+                <button id="preview-report" class="btn btn-primary" type="button" disabled>Preview report</button>
+                <button id="export-json" class="btn btn-secondary" type="button" disabled>Download JSON</button>
+                <button id="export-txt" class="btn btn-secondary" type="button" disabled>Download TXT</button>
+                <button id="export-html" class="btn btn-secondary" type="button" disabled>Download HTML</button>
+                <button id="export-pdf" class="btn btn-secondary" type="button" disabled>Download PDF</button>
+              </div>
+              <div id="export-status" class="inline-status empty" role="status">Run an analysis first, then generate a report.</div>
+            </div>
+            <div class="card inset">
+              <h4>Saved reports</h4>
+              <div id="history" class="history"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Preview</p><h3>Report contents</h3></div></div>
+          <div id="report-preview" class="output empty">No report generated yet.</div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/pdf.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

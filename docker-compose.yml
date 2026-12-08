@@ -1,0 +1,44 @@
+# Small-SOC deployment: Cyber Suite behind a TLS reverse proxy (Caddy). See docs/DEPLOYMENT.md.
+#   1. cp .env.example .env   and edit SOC_HOST
+#   2. mkdir -p secrets && printf '%s' 'YOUR_ABUSEIPDB_KEY' > secrets/abuseipdb_key   (optional; chmod 600)
+#   3. docker compose up -d
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      CYBERSUITE_BIND: "0.0.0.0"
+      CYBERSUITE_ALLOWED_HOSTS: "${SOC_HOST:?set SOC_HOST in .env}"
+      CYBERSUITE_SECURE_COOKIES: "1"
+      CYBERSUITE_TRUSTED_PROXIES: "172.30.0.2"
+      CYBERSUITE_ABUSEIPDB_KEY_FILE: "/run/secrets/abuseipdb_key"
+      CYBERSUITE_SCAN_SCOPES: "${SCAN_SCOPES:-}"
+    secrets: [abuseipdb_key]
+    volumes:
+      - cs_data:/var/lib/cybersuite/data
+      - cs_reports:/var/lib/cybersuite/reports
+      - cs_config:/etc/cybersuite
+    read_only: true
+    tmpfs: [/tmp, /home/cybersuite]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks:
+      soc: { ipv4_address: 172.30.0.3 }          # no published ports: only the proxy can reach it
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { SOC_HOST: "${SOC_HOST}" }
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+    networks:
+      soc: { ipv4_address: 172.30.0.2 }
+secrets:
+  abuseipdb_key:
+    file: ./secrets/abuseipdb_key
+volumes: { cs_data: {}, cs_reports: {}, cs_config: {}, caddy_data: {} }
+networks:
+  soc:
+    ipam: { config: [{ subnet: 172.30.0.0/24 }] }

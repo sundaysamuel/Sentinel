@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Response workflows</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="response">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Response</p>
+        <h2>Response workflows</h2>
+        <p class="hero-copy">Playbooks that open cases, notify people and ask for approval before any containment step. Nothing here acts on its own against your network.</p>
+      </section>
+      <section class="metrics">
+        <article class="metric panel"><span class="small-label">Response actions</span><strong id="m-mode">-</strong><p id="m-mode-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Playbooks enabled</span><strong id="m-pb">-</strong><p id="m-pb-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Approvals waiting</span><strong id="m-ap">-</strong><p id="m-ap-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Runs recorded</span><strong id="m-runs">-</strong><p id="m-runs-n">&nbsp;</p></article>
+      </section>
+      <section class="section-grid" id="settings-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Safety</p><h3>Settings</h3></div></div>
+          <div id="s-msg" class="inline-status empty" role="status" hidden></div>
+          <p class="meta">Everything starts switched off. Opening cases and sending notifications are automatic once a playbook is enabled. Blocking, disabling and isolating are never automatic: each needs a different person to approve, and in the default mode a human carries it out and confirms.</p>
+          <div id="s-form" class="meta">Loading...</div>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Playbooks</p><h3>Playbooks</h3></div></div>
+          <div id="p-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="p-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Approvals</p><h3>Approval queue</h3></div></div>
+          <div id="ap-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">History</p><h3>Recent runs</h3></div></div>
+          <div id="r-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/response.js"></script>
+</body>
+</html>

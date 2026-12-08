@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Settings</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="settings">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Configuration</p>
+        <h2>Settings and system health</h2>
+        <p class="hero-copy">Check what is configured and which providers are reachable, and clear stored investigations (a backup is always kept first).</p>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div id="must-change" class="inline-status error" role="alert" hidden>You are using a temporary password. Choose a new one below before you can use the rest of Cyber Suite.</div>
+          <div class="split">
+            <div class="card inset">
+              <h4>Your account</h4>
+              <div id="account-summary" class="stack"></div>
+            </div>
+            <div class="card inset">
+              <h4>Configuration</h4>
+              <div id="config-summary" class="stack"></div>
+              <p class="meta">The AbuseIPDB key lives in <code>config.json</code> on the server and is never sent to the browser. </p>
+            </div>
+            <div class="card inset">
+              <h4>Change password</h4>
+              <form id="pw-form" class="form" novalidate>
+                <label for="pw-current">Current password</label>
+                <input id="pw-current" type="password" autocomplete="current-password" />
+                <label for="pw-new">New password (at least 10 characters)</label>
+                <input id="pw-new" type="password" autocomplete="new-password" />
+                <label for="pw-confirm">Repeat new password</label>
+                <input id="pw-confirm" type="password" autocomplete="new-password" />
+                <button type="submit" class="btn btn-secondary">Change password</button>
+              </form>
+              <div id="pw-status" class="inline-status empty" role="status">Other signed-in sessions are ended when you change it.</div>
+            </div>
+            <div class="card inset" id="mfa-card">
+              <h4>Two-factor authentication</h4>
+              <p id="mfa-state" class="meta"></p>
+              <div id="mfa-setup" hidden>
+                <p>1. In an authenticator app (Google Authenticator, Microsoft Authenticator, Authy, FreeOTP) add an account by <strong>entering a setup key</strong>:</p>
+                <p><code id="mfa-secret"></code></p>
+                <p class="meta">Or open this link on a phone that has the app: <code id="mfa-uri"></code></p>
+                <form id="mfa-confirm-form" class="form" novalidate>
+                  <label for="mfa-code">2. Enter the 6-digit code it shows</label>
+                  <input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" />
+                  <button type="submit" class="btn btn-primary">Turn on</button>
+                </form>
+              </div>
+              <div id="mfa-recovery" class="inline-status success" hidden></div>
+              <div class="action-row">
+                <button id="mfa-start" class="btn btn-secondary" type="button" hidden>Set up two-factor</button>
+                <button id="mfa-off" class="btn btn-secondary" type="button" hidden>Turn off</button>
+              </div>
+              <div id="mfa-status" class="inline-status empty" role="status" hidden></div>
+            </div>
+            <div class="card inset">
+              <h4>Where you are signed in</h4>
+              <div id="session-list" class="stack"></div>
+              <h4>Recent sign-in activity</h4>
+              <div id="history-list" class="stack"></div>
+            </div>
+            <div class="card inset" id="workspace-card">
+              <h4>Workspace data</h4>
+              <p>Clear all stored investigations. A timestamped backup is written to <code>data/backups</code> first.</p>
+              <div class="action-row">
+                <button id="reset-all" class="btn btn-secondary" type="button">Clear stored data</button>
+                <button id="refresh-state" class="btn btn-secondary" type="button">Refresh</button>
+              </div>
+              <div id="export-status" class="inline-status empty" role="status">No action taken.</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Providers</p><h3>Provider health</h3></div></div>
+          <div id="provider-status" class="table-wrap"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

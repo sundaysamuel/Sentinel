@@ -1,0 +1,16 @@
+# One-click deploy to Render (https://render.com): New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: cyber-suite
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid instance; the free plan loses data on restart
+    healthCheckPath: /api/session
+    disk:
+      name: cybersuite-data
+      mountPath: /var/lib/cybersuite
+      sizeGB: 1
+    envVars:
+      - key: CYBERSUITE_SETUP_TOKEN
+        generateValue: true  # shown in the Render dashboard; you type it once when creating the admin account
+      - key: CYBERSUITE_ABUSEIPDB_KEY
+        sync: false          # optional: paste your AbuseIPDB key in the dashboard

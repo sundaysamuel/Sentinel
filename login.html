@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Sign in</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="login">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="login-layout">
+    <section class="login-panel panel">
+      <div class="login-brand">
+        <p class="kicker">Local access</p>
+        <h1>Cyber Suite</h1>
+        <p id="login-lede" class="lede">Cyber threat intelligence and exposure analysis.</p>
+      </div>
+      <div class="login-card">
+        <div class="section-head compact-head"><div><p id="login-kicker" class="kicker">Sign in</p><h3 id="login-title">Sign in</h3></div></div>
+        <form id="login-form" class="form" novalidate>
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" autocomplete="username" placeholder="Your username" />
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password" />
+          <div id="setup-code-row" hidden>
+            <label for="login-setup-code">Setup code</label>
+            <input id="login-setup-code" type="password" autocomplete="off" placeholder="Given by whoever hosts this server" />
+          </div>
+          <div id="confirm-row" hidden>
+            <label for="login-confirm">Confirm password</label>
+            <input id="login-confirm" type="password" autocomplete="new-password" placeholder="Repeat password" />
+          </div>
+          <div id="mfa-row" hidden>
+            <label for="login-code">Authenticator code (6 digits) or a recovery code</label>
+            <input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" />
+          </div>
+          <label class="check-row"><input id="show-password" type="checkbox" /> Show password</label>
+          <button id="login-submit" type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+        <details id="reset-box" class="how">
+          <summary>Forgot your password? Use a reset token</summary>
+          <form id="reset-form" class="form" novalidate>
+            <p class="meta">Ask your SOC Manager or administrator for a one-time reset token (valid for 60 minutes).</p>
+            <label for="reset-user">Username</label><input id="reset-user" type="text" autocomplete="username" />
+            <label for="reset-token">Reset token</label><input id="reset-token" type="text" autocomplete="off" />
+            <label for="reset-new">New password (at least 10 characters)</label><input id="reset-new" type="password" autocomplete="new-password" />
+            <button type="submit" class="btn btn-secondary">Set new password</button>
+          </form>
+        </details>
+        <div id="login-error" class="inline-status empty" role="alert">Credentials are checked by the server; nothing is stored in this browser.</div>
+      </div>
+    </section>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

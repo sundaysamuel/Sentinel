@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - SOC monitoring</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="soc">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">SIEM foundation</p>
+        <h2>SOC monitoring</h2>
+        <p class="hero-copy">Events sent by your log sources, the detection rules that ran on them, and the alerts they raised. Every number is counted from stored events. This page shows nothing until a log source sends data. It is built for modest volumes, not high-throughput collection.</p>
+      </section>
+
+      <section class="metrics" id="soc-metrics">
+        <article class="metric panel"><span class="small-label">Events, last 24 hours</span><strong id="m-events">-</strong><p id="m-window">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Open alerts</span><strong id="m-open">-</strong><p id="m-sev">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Log sources</span><strong id="m-src">-</strong><p id="m-src-note">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Detection rules</span><strong id="m-rules">-</strong><p>Enabled</p></article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Triage</p><h3>Alerts</h3></div></div>
+          <div class="alert-top">
+            <select id="a-status" aria-label="Status"><option value="">Any status</option><option value="new">New</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="false_positive">False positive</option></select>
+            <select id="a-sev" aria-label="Severity"><option value="">Any severity</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+            <button id="a-apply" class="btn btn-secondary" type="button">Filter</button>
+          </div>
+          <div id="a-status-msg" class="inline-status error" hidden role="alert"></div>
+          <div id="alert-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Search</p><h3>Events</h3></div></div>
+          <div class="alert-top">
+            <input id="e-q" type="text" placeholder="Text in message or fields" aria-label="Search text" />
+            <input id="e-ip" type="text" placeholder="Source IP" aria-label="Source IP" />
+            <input id="e-user" type="text" placeholder="User" aria-label="User" />
+            <select id="e-cat" aria-label="Category"><option value="">Any category</option><option>authentication</option><option>network</option><option>process</option><option>iam</option><option>web</option><option>host</option><option>other</option></select>
+            <select id="e-out" aria-label="Outcome"><option value="">Any outcome</option><option>failure</option><option>success</option><option>unknown</option></select>
+            <label class="inline-check"><input id="e-archive" type="checkbox" /> Search stored files (slower, bounded)</label>
+            <button id="e-apply" class="btn btn-secondary" type="button">Search</button>
+          </div>
+          <div id="e-note" class="meta"></div>
+          <div id="event-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Detection</p><h3>Rules</h3></div></div>
+          <p class="meta">Starting-point rules tested on synthetic events only. Tune them against your own logs before relying on them. ATT&amp;CK ids show which technique each rule is meant to notice.</p>
+          <div id="rule-table" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section class="section-grid" id="sources-section" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Collection</p><h3>Log sources</h3></div></div>
+          <p class="meta">Each source gets its own token. It is shown once and stored only as a hash. Send events with <code>Authorization: Bearer TOKEN</code> to <code>/api/siem/ingest</code>. See docs/SIEM.md.</p>
+          <div class="alert-top">
+            <input id="s-name" type="text" placeholder="Source name, e.g. fw-lagos-01" aria-label="Source name" maxlength="60" />
+            <select id="s-format" aria-label="Format"><option value="json">JSON</option><option value="syslog">Syslog</option><option value="cef">CEF</option><option value="text">Plain text</option></select>
+            <button id="s-add" class="btn btn-secondary" type="button">Create source</button>
+          </div>
+          <div id="s-msg" class="inline-status empty" role="status" hidden></div>
+          <div id="source-table" class="table-wrap"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/soc.js"></script>
+</body>
+</html>

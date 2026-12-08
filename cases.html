@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Suite - Cases</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="cases">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="layout">
+    <aside id="sidebar-root"></aside>
+    <main class="main">
+      <section class="page-banner panel">
+        <p class="kicker">Incident response</p>
+        <h2>Cases and evidence</h2>
+        <p class="hero-copy">Track an investigation from alert to resolution. Evidence is hashed when it arrives and re-checked on every download; the timeline only ever grows.</p>
+      </section>
+      <section class="metrics">
+        <article class="metric panel"><span class="small-label">Open cases</span><strong id="m-open">-</strong><p id="m-open-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Mean hours to resolve</span><strong id="m-res">-</strong><p id="m-res-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">Mean minutes alert to case</span><strong id="m-a2c">-</strong><p id="m-a2c-n">&nbsp;</p></article>
+        <article class="metric panel"><span class="small-label">All cases</span><strong id="m-tot">-</strong><p id="m-tot-n">&nbsp;</p></article>
+      </section>
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Cases</p><h3>Case list</h3></div></div>
+          <div id="c-msg" class="inline-status empty" role="status" hidden></div>
+          <div class="alert-top">
+            <input id="c-q" type="text" placeholder="Search title or case id" aria-label="Search" maxlength="100" />
+            <select id="c-status" aria-label="Status"><option value="">Any status</option><option>open</option><option>investigating</option><option>contained</option><option>resolved</option><option>closed</option></select>
+            <button id="c-apply" class="btn btn-secondary" type="button">Apply</button>
+          </div>
+          <div id="c-table" class="table-wrap"><div class="empty-state">Loading...</div></div>
+          <div id="c-new" hidden><h4>Open a case</h4><div class="alert-top">
+            <input id="n-title" type="text" placeholder="Title" aria-label="Title" maxlength="120" />
+            <select id="n-sev" aria-label="Severity"><option>low</option><option selected>medium</option><option>high</option><option>critical</option></select>
+            <input id="n-desc" type="text" placeholder="What happened" aria-label="Description" maxlength="1000" />
+            <button id="n-save" class="btn btn-primary" type="button">Open case</button></div></div>
+        </article>
+      </section>
+      <section class="section-grid" id="detail-section">
+        <article class="panel">
+          <div class="section-head"><div><p class="kicker">Detail</p><h3>Selected case</h3></div></div>
+          <div id="d-out" class="meta">Select a case above.</div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/core.js"></script>
+  <script src="/js/cases.js"></script>
+</body>
+</html>
