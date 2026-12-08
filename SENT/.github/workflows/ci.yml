@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: PowerShell tests
+        shell: pwsh
+        run: ./tests/run-tests.ps1
+      - name: JavaScript tests
+        run: node --test tests/js/core.test.js
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path backend -Recurse -Severity Error
+          $r | Format-Table; if ($r) { exit 1 }
+      - name: Secret scan (patterns, tree)
+        shell: pwsh
+        run: ./scripts/scan-secrets.ps1 -Path .
+      - name: Secret scan (gitleaks, full history)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Browser tests
+        run: python3 tests/e2e/run_e2e.py --pwsh pwsh
